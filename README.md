@@ -2,6 +2,23 @@
 
 一条鱼，同时刷 **B 站** 和 **抖音**。
 
+## 安装
+
+```powershell
+# 1) 装包（npm 上已有，也可以 git clone 这个仓库）
+npm i dsh-whale-cj
+
+# 2) 让 DS 加载：profile 的 package.json 里加两处
+#    dependencies:         "dsh-whale-cj": "^0.1.0"
+#    dsh.profile.bundles:  追加 "dsh-whale-cj"
+
+# 3) 重启 DS，设置页出现「设置 → 刷视频」
+```
+
+- npm：<https://www.npmjs.com/package/dsh-whale-cj>
+- GitHub：<https://github.com/changjiang91/dsh-whale-cj>
+- 依赖只有一个：`qrcode`（扫码登录用）。
+
 ## 这是怎么来的
 
 | 部分 | 来源 | 说明 |
