@@ -1,0 +1,17 @@
+# ============================================================================
+# dsh-whale-cj —— DSH bundle patch
+# ============================================================================
+# 本包 = 「养鱼」(dsh-bili-whale, MIT, 原作者 changjiang91) 整包 + 抖音通道。
+# 插件挂载声明：DSH 启动时把本插件插进 profile 的配置树。
+#
+# ⚠️ `id` / `name:` 必须与安装后的**包名**完全一致（这里是 dsh-whale-cj），
+#    否则表现为「装上了但设置页 404」。
+#
+# 设置页路径沿用原来的 /dsh-bili/（客户端代码里写死了，改路径要同步改 lib/client.js）
+# 选装方式（本地 link）：
+#   dsh plugin --profile desktop add "file:C:/Users/cj/.dsh/local-packages/dsh-whale-cj"
+# ============================================================================
+
+- insert:
+    - id: dsh-whale-cj
+      name: dsh-whale-cj

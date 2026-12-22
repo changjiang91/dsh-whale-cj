@@ -1,0 +1,59 @@
+{
+  "name": "dsh-whale-cj",
+  "version": "0.1.0",
+  "description": "养鱼双平台版：一条鱼同时刷 B 站和抖音。B 站部分来自 dsh-bili-whale 0.4.6（MIT，原作者 changjiang91）整包并入；抖音通道用真实 Edge + CDP，支持刷推荐流、看视频、半自动/全自动两种评论。设置页仍是「设置 → 刷视频」（/dsh-bili/），配置与原来共用同一份 bili-whale.config.json。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "bilibili",
+    "douyin",
+    "agent",
+    "diary"
+  ],
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "tools",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md",
+    "tests"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [],
+      "platform": "web"
+    }
+  },
+  "license": "MIT",
+  "author": "changjiang91 <changjiang91@users.noreply.github.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/changjiang91/dsh-whale-cj.git"
+  },
+  "homepage": "https://github.com/changjiang91/dsh-whale-cj#readme",
+  "bugs": {
+    "url": "https://github.com/changjiang91/dsh-whale-cj/issues"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "dependencies": {
+    "qrcode": "1.5.4"
+  }
+}
