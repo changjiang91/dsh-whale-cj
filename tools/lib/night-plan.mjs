@@ -13,6 +13,16 @@ const parse = (s) => {
   return h * 60 + m
 }
 export function windowsOf(cfg) {
+  // 2026-12-23 主人要求：加「全天在线」—— 不按作息窗口，24 小时里都有可能醒。
+  //   次数还是用原来那个「醒来几次」的总和（各窗口 wakes 相加），
+  //   所以打开它不会变成"无限刷"，只是把时段从晚上扩到整天 ✓
+  if (cfg && cfg.allDay) {
+    const sum = Array.isArray(cfg.windows)
+      ? cfg.windows.reduce((n, w) => n + Math.max(0, Math.floor(Number(w?.wakes ?? 1) || 0)), 0)
+      : 0
+    const wakes = Math.min(12, Math.max(1, sum || Math.floor(Number(cfg.maxWakesPerDay) || 0) || 1))
+    return [{ start: 0, end: 1440, wrap: false, label: '全天 00:00–24:00', wakes }]
+  }
   const list = Array.isArray(cfg.windows) ? cfg.windows : [{ start: cfg.windowStart ?? '20:00', end: cfg.windowEnd ?? '24:00', wakes: cfg.maxWakesPerDay ?? 1 }]
   return list.map(w => {
     const start = parse(w.start), rawEnd = parse(w.end)
