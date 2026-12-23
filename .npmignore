@@ -1,7 +1,4 @@
-# 发布时剔除的东西（2026-12-22）
-*.bak-*
-.bak-*
-.verify/
-node_modules/
+*.bak
+*.bak.*
 *.log
-pack.json
+.DS_Store
