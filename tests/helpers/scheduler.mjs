@@ -13,7 +13,9 @@ const dsh=process.env.DSH_HOME,state=path.join(dsh,'whale-night.json')
 const cfg={night:{windows:[{start:'23:00',end:'01:00',wakes:1}],skipChance:0},listen:{comment:false,dm:false,live:false},diary:{push:false}}
 fs.writeFileSync(process.env.BILI_WHALE_CONFIG,JSON.stringify(cfg))
 const persona=path.join(process.env.USERPROFILE,'.bili-ai/persona.md')
-fs.writeFileSync(persona,'测试专属人设')
+// 2026-12-23：人设文件现在有「≥50 字才算数」的门槛（太短的碎文件不如直接用内置小人设），
+//   所以这里要写够长度，否则会被当成"没写"跳过。
+fs.writeFileSync(persona,'测试专属人设：这是一段用来验证人设注入的占位文本，长度要超过五十个字，免得被当成空文件跳过处理。这一句是专门凑长度用的补充说明。')
 const messages=[]
 let fail=true,attempts=0
 const sched=startScheduler({sessionController:{create:async()=>{},prompt:async p=>{attempts++;if(fail)throw Error('delivery failure');messages.push(p.content[0].text)}}},
