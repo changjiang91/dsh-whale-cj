@@ -62,6 +62,40 @@ export async function pullFeed(kind, { headers, pages = 1 }) {
 
 // 回读楼层，取"这个人在这个楼里、挂在指定父评论下的那条回复" —— 这才是他真正说的话
 // parentRpid 是关键：同一个人在一个楼里可能有好几条评论，只有 parent 对上号的那条才是"新回复"
+// 拉一整个「楼」：从根评论开始，把这个楼下面所有人说的话都取回来（不只找她自己的那条）
+//
+// 为什么需要：收件箱只会告诉她「有人回了你」，不会告诉她「这个楼里别人之间又聊了什么」。
+//   设置页把「回复范围」调成「楼里每条都算」时，就得自己回读整楼。
+// ⚠️ 每次调用 = 1~3 次接口请求，楼多的时候要注意 B 站限流（412 是整套功能一起挂）。
+export async function resolveThread({ business, oid, root, headers, maxPages = 3 }) {
+  const type = [11, 17].includes(Number(business)) ? Number(business) : 1
+  if (!root || String(root) === '0') return []
+  const raw = []
+  for (let pn = 1; pn <= maxPages; pn += 1) {
+    const u = `https://api.bilibili.com/x/v2/reply/reply?type=${type}&oid=${oid}&root=${root}&ps=20&pn=${pn}`
+    const j = await exactJson(await fetch(u, { headers })).catch(() => null)
+    if (!j || j.code !== 0) break
+    const page = j.data?.replies ?? []
+    if (pn === 1 && j.data?.root) raw.push(j.data.root)
+    raw.push(...page)
+    if (page.length < 20) break
+  }
+  const seen = new Set()
+  return raw.filter((r) => {
+    const id = String(r.rpid ?? r.rpid_str ?? '')
+    if (!id || seen.has(id)) return false
+    seen.add(id)
+    return true
+  }).map((r) => ({
+    rpid: String(r.rpid ?? r.rpid_str ?? ''),
+    parent: String(r.parent ?? ''),
+    mid: String(r.mid ?? ''),
+    who: String(r.member?.uname ?? r.member?.name ?? '?'),
+    text: String(r.content?.message ?? ''),
+    ctime: Number(r.ctime ?? 0),
+  }))
+}
+
 export async function resolveLatestReply({ business, oid, root, mid, parentRpid, headers }) {
   const type = [11, 17].includes(Number(business)) ? Number(business) : 1
   const thread = root && String(root) !== '0' ? root : parentRpid
