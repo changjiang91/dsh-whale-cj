@@ -8,8 +8,8 @@
 #    否则表现为「装上了但设置页 404」。
 #
 # 设置页路径沿用原来的 /dsh-bili/（客户端代码里写死了，改路径要同步改 lib/client.js）
-# 选装方式（本地 link）：
-#   dsh plugin --profile desktop add "file:C:/Users/cj/.dsh/local-packages/dsh-whale-cj"
+# 选装方式（本地 link；把 <你的用户目录> 换成自己的）：
+#   dsh plugin --profile desktop add "file:<你的用户目录>/.dsh/local-packages/dsh-whale-cj"
 # ============================================================================
 
 - insert:

@@ -149,6 +149,8 @@ export async function apiGet(input, headers = {}, opts = {}) {
     const signedPaths = {
       '/x/web-interface/view': '/x/web-interface/wbi/view',
       '/x/player/playurl': '/x/player/wbi/playurl',
+      // 2026-12-23：列自己的投稿（不带 wbi 会被 -799 直接打回）
+      '/x/space/arc/search': '/x/space/wbi/arc/search',
     }
     if (url.hostname === 'api.bilibili.com' && signedPaths[url.pathname]) {
       const nav = await apiGet('https://api.bilibili.com/x/web-interface/nav', headers, { noCache })
