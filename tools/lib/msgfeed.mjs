@@ -15,10 +15,17 @@ export const ME = String(process.env.BILI_ME_MID ?? config().self?.mid ?? '')
 export const OWNER = String(process.env.BILI_OWNER_MID ?? config().owner?.mid ?? '')
 
 export function makeHeaders(cred) {
+  // 2026-12-24 修：buvid3 为空时不能再拼成 `buvid3=`。
+  //   原来的写法只要没填 buvid3，Cookie 里就会留下一个**空字段**：
+  //     SESSDATA=…; bili_jct=…; buvid3=
+  //   空值 Cookie 比不写更容易被网关当成畸形请求（lib/auth.js 早就改成了条件拼接，
+  //   这里漏了，而调度器的 networkPaused 与 pullFeed 走的正是这个函数）。
+  const b3 = String(cred.buvid3 ?? '').trim()
+  const cookie = `SESSDATA=${cred.sessdata}; bili_jct=${cred.bili_jct}` + (b3 ? `; buvid3=${b3}` : '')
   return {
     'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
     referer: 'https://www.bilibili.com/',
-    cookie: `SESSDATA=${cred.sessdata}; bili_jct=${cred.bili_jct}; buvid3=${cred.buvid3}`,
+    cookie,
   }
 }
 
